@@ -50,6 +50,7 @@ final class Relay {
             sb.append(" --es title ").append(quote(t.title()))
                     .append(" --es artist ").append(quote(t.artist()))
                     .append(" --es album ").append(quote(t.album()))
+                    .append(" --es cover ").append(quote(t.cover()))
                     .append(" --el start ").append(t.startMs())
                     .append(" --el end ").append(t.endMs());
         }

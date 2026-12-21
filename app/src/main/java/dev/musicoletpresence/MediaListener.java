@@ -5,6 +5,8 @@ import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.MediaSessionManager;
 import android.media.session.PlaybackState;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.SystemClock;
 import android.service.notification.NotificationListenerService;
 
@@ -13,6 +15,7 @@ import java.util.Objects;
 
 /** Watches the player's media session. Notification access is only needed to call getActiveSessions. */
 public final class MediaListener extends NotificationListenerService {
+    private final Handler main = new Handler(Looper.getMainLooper());
     private MediaSessionManager sessions;
     private MediaController controller;
     // Starts as STOPPED so a profile without the player never relays a clear.
@@ -76,6 +79,25 @@ public final class MediaListener extends NotificationListenerService {
 
     private void publish() {
         Track t = read(controller);
+        if (!t.playing()) {
+            send(t);
+            return;
+        }
+        String cover = Covers.cached(t);
+        if (cover != null) {
+            send(t.withCover(cover));
+        } else {
+            send(t);
+            Covers.lookup(t, url -> main.post(() -> onCover(t, url)));
+        }
+    }
+
+    private void onCover(Track looked, String url) {
+        if (url.isEmpty() || !looked.sameSong(last)) return;
+        send(last.withCover(url));
+    }
+
+    private void send(Track t) {
         if (!t.differsFrom(last)) return;
         last = t;
         Presence.set(t);
@@ -100,7 +122,7 @@ public final class MediaListener extends NotificationListenerService {
                 text(m, MediaMetadata.METADATA_KEY_TITLE),
                 text(m, MediaMetadata.METADATA_KEY_ARTIST),
                 text(m, MediaMetadata.METADATA_KEY_ALBUM),
-                start, end, true);
+                start, end, true, "");
     }
 
     private static String text(MediaMetadata m, String key) {

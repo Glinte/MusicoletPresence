@@ -57,7 +57,7 @@ final class Presence {
     }
 
     private static void apply(Track t) {
-        if (t.playing()) nativeUpdate(t.title(), t.artist(), t.album(), t.startMs(), t.endMs());
+        if (t.playing()) nativeUpdate(t.title(), t.artist(), t.album(), t.cover(), t.startMs(), t.endMs());
         else nativeClear();
     }
 
@@ -68,7 +68,8 @@ final class Presence {
 
     private static native void nativeInit(long appId);
 
-    private static native void nativeUpdate(String title, String artist, String album, long startMs, long endMs);
+    private static native void nativeUpdate(String title, String artist, String album, String cover,
+                                            long startMs, long endMs);
 
     private static native void nativeClear();
 

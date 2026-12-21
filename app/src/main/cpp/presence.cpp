@@ -38,7 +38,8 @@ Java_dev_musicoletpresence_Presence_nativeInit(JNIEnv *, jclass, jlong appId) {
 
 JNIEXPORT void JNICALL
 Java_dev_musicoletpresence_Presence_nativeUpdate(JNIEnv *env, jclass, jstring title, jstring artist,
-                                                 jstring album, jlong startMs, jlong endMs) {
+                                                 jstring album, jstring cover, jlong startMs,
+                                                 jlong endMs) {
     if (!client) return;
     discordpp::Activity activity;
     activity.SetType(discordpp::ActivityTypes::Listening);
@@ -47,14 +48,14 @@ Java_dev_musicoletpresence_Presence_nativeUpdate(JNIEnv *env, jclass, jstring ti
     activity.SetDetails(field(str(env, title)));
     activity.SetState(field(str(env, artist)));
 
+    // Large image: the looked-up cover URL, else an art asset named "musicolet"
+    // (blank if the Discord application has no such asset).
+    std::string coverUrl = str(env, cover);
     std::string albumName = str(env, album);
-    if (!albumName.empty()) {
-        // Large text only shows with a large image: upload an art asset named "musicolet".
-        discordpp::ActivityAssets assets;
-        assets.SetLargeImage("musicolet");
-        assets.SetLargeText(field(albumName));
-        activity.SetAssets(assets);
-    }
+    discordpp::ActivityAssets assets;
+    assets.SetLargeImage(coverUrl.empty() ? std::string("musicolet") : coverUrl);
+    if (!albumName.empty()) assets.SetLargeText(field(albumName));
+    activity.SetAssets(assets);
 
     if (startMs > 0) {
         discordpp::ActivityTimestamps ts;

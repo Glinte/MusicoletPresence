@@ -15,8 +15,9 @@ Builds against Social SDK 1.11.25943; untested on a device. Android 14+.
 ## Build
 
 1. Create an application in the Discord developer portal. Its name is what
-   shows after "Listening to". Optionally upload a Rich Presence art asset
-   named `musicolet`.
+   name isn't shown (the app names the activity "Musicolet"). Optionally
+   upload a Rich Presence art asset named `musicolet`, used when no cover is
+   found.
 2. Download the Social SDK (1.10+) and copy
    `lib/release/discord_partner_sdk.aar` to `app/libs/`.
 3. Install JDK 21 and, in `~/Android/Sdk`, `platforms/android-37.0`,
@@ -42,6 +43,12 @@ open: the SDK's "engine activity" is only used as a Context, so a never-shown
 Activity wrapping the application context stands in (`ContextActivity`).
 
 Check `adb logcat -s MusicoletPresence` for `presence updated` or the error.
+
+## Covers
+
+The personal copy looks each song up on the iTunes Search API, then
+MusicBrainz + Cover Art Archive, and only accepts a matching title and artist.
+That sends artist and title to Apple/MusicBrainz. Niche songs often get none.
 
 ## Unknowns
 
