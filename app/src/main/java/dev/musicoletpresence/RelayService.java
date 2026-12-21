@@ -14,14 +14,14 @@ public final class RelayService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        Presence.attach(this);
         NotificationManager nm = getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(
                 CHANNEL, getString(R.string.channel_name), NotificationManager.IMPORTANCE_MIN));
         Notification n = new Notification.Builder(this, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_media_play)
                 .setContentTitle(getString(R.string.channel_name))
-                .setContentText(Presence.isReady() ? "Relaying" : "Open the app to connect to Discord")
-                .build();
+                                .build();
         startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE);
 
         if (intent != null) Presence.set(Track.fromIntent(intent));

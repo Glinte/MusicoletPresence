@@ -8,16 +8,14 @@ import android.provider.Settings;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.window.OnBackInvokedDispatcher;
 
-/** Hands the SDK its Activity. Don't swipe it away from Recents. */
+/** Status and a shortcut to notification access. */
 public final class MainActivity extends Activity {
     private TextView status;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        Presence.attach(this);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
@@ -35,9 +33,6 @@ public final class MainActivity extends Activity {
 
         setContentView(root);
 
-        // Back would destroy this Activity, which the SDK keeps using.
-        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> moveTaskToBack(true));
     }
 
     @Override

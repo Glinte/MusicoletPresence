@@ -1,6 +1,6 @@
 package dev.musicoletpresence;
 
-import android.app.Activity;
+import android.content.Context;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.util.Log;
@@ -9,8 +9,7 @@ import com.discord.socialsdk.DiscordSocialSdkInit;
 
 /**
  * Owns the Discord Social SDK client. Every SDK call runs on one thread.
- * The SDK needs an Activity before it works, so updates are held until
- * {@link #attach(Activity)} is called from MainActivity.
+ * Updates are held until {@link #attach(Context)} has run.
  */
 final class Presence {
     private static final String TAG = "MusicoletPresence";
@@ -21,6 +20,7 @@ final class Presence {
     }
 
     private static final Handler handler;
+    private static boolean attached;
     private static boolean ready;
     private static Track pending;
 
@@ -32,10 +32,12 @@ final class Presence {
 
     private Presence() {}
 
-    static void attach(Activity activity) {
-        DiscordSocialSdkInit.setEngineActivity(activity);
+    /** Call on the main thread. */
+    static void attach(Context context) {
+        if (attached) return;
+        attached = true;
+        DiscordSocialSdkInit.setEngineActivity(new ContextActivity(context));
         handler.post(() -> {
-            if (ready) return;
             if (BuildConfig.DISCORD_APP_ID == 0) {
                 Log.e(TAG, "Built without -PdiscordAppId");
                 return;
@@ -45,10 +47,6 @@ final class Presence {
             pump();
             if (pending != null) apply(pending);
         });
-    }
-
-    static boolean isReady() {
-        return ready;
     }
 
     static void set(Track track) {

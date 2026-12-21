@@ -39,6 +39,7 @@ public final class MediaListener extends NotificationListenerService {
 
     @Override
     public void onListenerConnected() {
+        Presence.attach(this);
         sessions = getSystemService(MediaSessionManager.class);
         ComponentName me = new ComponentName(this, MediaListener.class);
         sessions.addOnActiveSessionsChangedListener(sessionsChanged, me);
