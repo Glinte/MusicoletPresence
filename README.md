@@ -33,7 +33,8 @@ Builds against Social SDK 1.11.25943; untested on a device. Android 14+.
 
 Install the APK in both profiles.
 
-- Personal: grant notification access.
+- Personal: grant notification access, and root (KernelSU-style managers
+  only expose `su` to apps granted in the manager).
 - Work: nothing. Musicolet changes arrive over the relay.
 
 Discord must be installed and signed in in each profile. The app needs no UI
