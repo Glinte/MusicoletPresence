@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Musicolet Presence</string>
+    <string name="listener_name">Musicolet Presence</string>
+    <string name="channel_name">Presence relay</string>
+</resources>
