@@ -3,7 +3,6 @@ package dev.musicoletpresence;
 import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.widget.Button;
@@ -37,10 +36,8 @@ public final class MainActivity extends Activity {
         setContentView(root);
 
         // Back would destroy this Activity, which the SDK keeps using.
-        if (Build.VERSION.SDK_INT >= 33) {
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
-                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> moveTaskToBack(true));
-        }
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> moveTaskToBack(true));
     }
 
     @Override
@@ -48,12 +45,6 @@ public final class MainActivity extends Activity {
         super.onResume();
         status.setText("Discord app ID: " + BuildConfig.DISCORD_APP_ID
                 + "\nNotification access: " + (hasAccess() ? "yes" : "no (not needed in the work profile)"));
-    }
-
-    @Override
-    @SuppressWarnings("deprecation")
-    public void onBackPressed() {
-        moveTaskToBack(true);
     }
 
     private boolean hasAccess() {

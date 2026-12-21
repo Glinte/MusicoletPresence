@@ -10,7 +10,8 @@ personal: Musicolet -> MediaListener -> SDK -> Discord
 work:                   RelayService -> SDK -> Discord
 ```
 
-Untested and not yet built.
+Untested. The Java side builds against a stub SDK; the native side needs the
+real AAR. Android 14+.
 
 ## Build
 
@@ -19,7 +20,9 @@ Untested and not yet built.
    named `musicolet`.
 2. Download the Social SDK (1.10+) and copy `discord_partner_sdk.aar` to
    `app/libs/`.
-3. Install JDK 21, Android SDK Platform 37, the NDK and CMake, then:
+3. Install JDK 21 and, in `~/Android/Sdk`, `platforms/android-37.0`,
+   `build-tools/37.0.0`, `ndk/30.0.16248370` and `cmake/4.4.5`. Point
+   `local.properties` at it (`sdk.dir=/home/<you>/Android/Sdk`), then:
 
    ```bash
    ./gradlew :app:assembleDebug -PdiscordAppId=<application id>

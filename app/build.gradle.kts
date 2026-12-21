@@ -13,10 +13,11 @@ android {
         }
     }
     buildToolsVersion = "37.0.0"
+    ndkVersion = "30.0.16248370"
 
     defaultConfig {
         applicationId = "dev.musicoletpresence"
-        minSdk = 30
+        minSdk = 34
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
@@ -35,6 +36,7 @@ android {
     externalNativeBuild {
         cmake {
             path = file("src/main/cpp/CMakeLists.txt")
+            version = "4.4.5"
         }
     }
 
