@@ -42,6 +42,7 @@ Java_dev_musicoletpresence_Presence_nativeUpdate(JNIEnv *env, jclass, jstring ti
     if (!client) return;
     discordpp::Activity activity;
     activity.SetType(discordpp::ActivityTypes::Listening);
+    activity.SetName("Musicolet"); // otherwise Discord shows "Game"
     activity.SetStatusDisplayType(discordpp::StatusDisplayTypes::Details);
     activity.SetDetails(field(str(env, title)));
     activity.SetState(field(str(env, artist)));
